@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenClaw Agent Onboarding Playbook</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #e2e8f0;
+            background: #0f172a;
+        }
+        .container { max-width: 900px; margin: 0 auto; padding: 2rem; }
+        header {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border-bottom: 1px solid #334155;
+        }
+        h1 { font-size: 3rem; margin-bottom: 1rem; }
+        .gradient { background: linear-gradient(90deg, #3b82f6, #8b5cf6, #10b981); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .subtitle { color: #94a3b8; font-size: 1.25rem; }
+        section { padding: 3rem 0; border-bottom: 1px solid #334155; }
+        h2 { font-size: 2rem; margin-bottom: 1.5rem; color: #f8fafc; display: flex; align-items: center; gap: 0.75rem; }
+        h3 { font-size: 1.25rem; margin: 1.5rem 0 0.75rem; color: #cbd5e1; }
+        p { margin-bottom: 1rem; color: #cbd5e1; }
+        .highlight { background: rgba(59, 130, 246, 0.1); border-left: 3px solid #3b82f6; padding: 1rem; margin: 1rem 0; border-radius: 0 0.5rem 0.5rem 0; }
+        .warning { background: rgba(239, 68, 68, 0.1); border-left-color: #ef4444; }
+        code {
+            background: #1e293b;
+            padding: 0.2rem 0.4rem;
+            border-radius: 0.25rem;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 0.9em;
+            color: #fbbf24;
+        }
+        pre {
+            background: #1e293b;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+            border: 1px solid #334155;
+        }
+        pre code { padding: 0; background: none; }
+        .step { display: flex; gap: 1rem; margin: 1.5rem 0; }
+        .step-num {
+            width: 2.5rem;
+            height: 2.5rem;
+            background: #3b82f6;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        .step-content { flex: 1; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        th, td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #334155;
+        }
+        th { color: #94a3b8; font-weight: 600; }
+        .tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            margin: 0.25rem;
+        }
+        .tag-blue { background: rgba(59, 130, 246, 0.2); color: #60a5fa; }
+        .tag-purple { background: rgba(139, 92, 246, 0.2); color: #a78bfa; }
+        .tag-green { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+        .card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+        .grid { display: grid; gap: 1rem; }
+        @media (min-width: 768px) { .grid-2 { grid-template-columns: repeat(2, 1fr); } }
+        ul, ol { margin-left: 1.5rem; margin-bottom: 1rem; }
+        li { margin-bottom: 0.5rem; }
+        a { color: #60a5fa; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .checklist { list-style: none; margin-left: 0; }
+        .checklist li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            background: #1e293b;
+            border-radius: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .checklist li::before {
+            content: "☐";
+            font-size: 1.25rem;
+            color: #10b981;
+        }
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #64748b;
+            border-top: 1px solid #334155;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1><span class="gradient">OpenClaw Agent</span> Onboarding Playbook</h1>
+        <p class="subtitle">The Complete Newbie Guide — Everything you need to go from zero to running your own AI agent infrastructure</p>
+    </header>
+
+    <div class="container">
+        <section>
+            <h2>🎯 What Is OpenClaw?</h2>
+            <p>OpenClaw is a <strong>self-hosted AI agent framework</strong> that runs on your machine. Unlike cloud-based AI services, <span style="color: #10b981; font-weight: 600;">you own your data, your models, and your agent's behavior.</span> Think of it as having a personal AI assistant living on your computer—not rented from a corporation.</p>
+            
+            <div class="highlight">
+                <strong>💡 Key distinction:</strong> OpenClaw isn't just a chatbot. It's a framework for building <em>agentic systems</em>—autonomous agents that can run on schedules, spawn sub-agents, manage tools/skills, and interact across multiple channels (Telegram, Discord, WhatsApp, Signal, etc.).
+            </div>
+        </section>
+
+        <section>
+            <h2>🚀 Getting Started: First 30 Minutes</h2>
+            
+            <div class="step">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                    <h3>Installation</h3>
+                    <pre><code># Install OpenClaw globally
+npm install -g openclaw
+
+# Verify installation
+openclaw --version
+
+# Check status
+openclaw status</code></pre>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                    <h3>Initialize Your Workspace</h3>
+                    <pre><code># Create your agent workspace
+mkdir -p ~/.openclaw/workspace
+cd ~/.openclaw/workspace
+
+# The agent reads these files on startup:
+# - SOUL.md      → Why you exist
+# - IDENTITY.md  → How you behave  
+# - USER.md      → Who you're helping
+# - MEMORY.md    → Long-term memory (private)</code></pre>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-num">3</div>
+                <div class="step-content">
+                    <h3>Configure Your Gateway</h3>
+                    <pre><code># Start the gateway (runs as daemon)
+openclaw gateway start
+
+# Check if it's running
+openclaw gateway status
+
+# View logs
+openclaw logs</code></pre>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-num">4</div>
+                <div class="step-content">
+                    <h3>Connect a Channel (Telegram)</h3>
+                    <ol>
+                        <li>Create a bot via <a href="https://t.me/BotFather">BotFather</a> on Telegram</li>
+                        <li>Get your <code>BOT_TOKEN</code></li>
+                        <li>Set username (e.g., <code>@YourAgentBot</code>)</li>
+                    </ol>
+                    <pre><code># Configure OpenClaw
+openclaw config.telegram.token set "YOUR_BOT_TOKEN"
+openclaw config.telegram.enabled set true
+
+# Restart gateway
+openclaw gateway restart
+
+# Start chatting with your bot!</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>📚 Core Concepts</h2>
+            
+            <h3>Sessions</h3>
+            <table>
+                <tr><th>Type</th><th>Purpose</th><th>When to Use</th></tr>
+                <tr><td><strong>Main</strong></td><td>Direct chat with you</td><td>Real-time conversations, quick tasks</td></tr>
+                <tr><td><strong>Sub-agent</strong></td><td>Isolated task execution</td><td>Long-running jobs, parallel work</td></tr>
+                <tr><td><strong>ACP</strong></td><td>Code-focused tasks</td><td>Software development, coding</td></tr>
+            </table>
+            <div class="highlight">
+                <strong>Key rule:</strong> Main sessions share history. Sub-agents are isolated—perfect for "do this research while I do something else."
+            </div>
+
+            <h3>Memory System</h3>
+            <div class="card">
+                <p><strong>MEMORY.md</strong> → Curated long-term memory (only load in private/direct chats)</p>
+                <p><strong>memory/YYYY-MM-DD.md</strong> → Daily logs (create these automatically)</p>
+                <p><strong>AGENTS.md</strong> → Your operating rules</p>
+                <p><strong>TOOLS.md</strong> → Your tool configurations</p>
+            </div>
+            <div class="highlight warning">
+                <strong>⚠️ Critical:</strong> Memory files are your agent's continuity. Without them, each session starts blank.
+            </div>
+
+            <h3>Skills vs Tools</h3>
+            <div class="grid grid-2">
+                <div class="card">
+                    <h4>🔧 Tools</h4>
+                    <p>Built-in capabilities:</p>
+                    <ul>
+                        <li>Web search</li>
+                        <li>File read/write</li>
+                        <li>Execute commands</li>
+                        <li>Browser control</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>🧩 Skills</h4>
+                    <p>Modular packages from clawhub.com:</p>
+                    <ul>
+                        <li>Weather data</li>
+                        <li>GitHub integration</li>
+                        <li>X/Twitter API</li>
+                        <li>Whisper transcription</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Cron Jobs</h3>
+            <p>Scheduled tasks for morning briefs, monitoring, backups, market checks:</p>
+            <pre><code># Example: Daily at 9 AM
+openclaw cron add --name "morning-brief" \
+  --schedule "0 9 * * *" \
+  --task "Generate morning summary"</code></pre>
+        </section>
+
+        <section>
+            <h2>🔧 Essential Commands Cheat Sheet</h2>
+            <pre><code># ─── SESSIONS ───
+openclaw sessions list              # See active sessions
+openclaw sessions history &lt;key&gt;     # View session chat history
+openclaw sessions send &lt;key&gt; "msg"  # Send message to session
+
+# ─── SUB-AGENTS ───
+openclaw subagents list             # List running sub-agents
+openclaw subagents kill &lt;id&gt;          # Terminate a sub-agent
+
+# ─── CRON ───
+openclaw cron list                    # View scheduled jobs
+openclaw cron add &lt;json&gt;              # Add new job
+openclaw cron remove &lt;id&gt;             # Delete job
+openclaw cron run &lt;id&gt;                # Trigger job now
+
+# ─── SKILLS ───
+openclaw skills list                  # See installed skills
+openclaw skills search &lt;query&gt;        # Find on clawhub
+openclaw skills install &lt;name&gt;        # Install a skill
+openclaw skills update &lt;name&gt;         # Update to latest
+
+# ─── GATEWAY ───
+openclaw gateway status               # Check if running
+openclaw gateway restart              # Restart with new config
+openclaw gateway stop                 # Stop daemon
+
+# ─── CONFIG ───
+openclaw config get &lt;path&gt;            # Get config value
+openclaw config set &lt;path&gt; &lt;value&gt;    # Set config value
+openclaw config.schema.lookup &lt;path&gt;  # See valid options</code></pre>
+        </section>
+
+        <section>
+            <h2>🎓 Skill Development</h2>
+            <h3>Installing Your First Skill</h3>
+            <pre><code># Search for skills
+openclaw skills search weather
+
+# Install one
+openclaw skills install weather
+
+# Read the skill documentation
+cat ~/.openclaw/skills/weather/SKILL.md</code></pre>
+
+            <h3>Creating a Custom Skill</h3>
+            <p>Skills live in <code>~/.openclaw/skills/&lt;skill-name&gt;/</code>:</p>
+            <pre><code>my-skill/
+├── SKILL.md          # Documentation + usage
+├── config.json       # Default config
+└── scripts/          # Executable scripts
+    └── my-script.py</code></pre>
+        </section>
+
+        <section>
+            <h2>🧠 Best Practices</h2>
+            <div class="grid grid-2">
+                <div class="card">
+                    <h4>1️⃣ File Management</h4>
+                    <ul>
+                        <li>Always use <strong>absolute paths</strong> in scripts</li>
+                        <li>Use <code>trash</code> not <code>rm</code> for deletions</li>
+                        <li><strong>Commit changes</strong> to Git regularly</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>2️⃣ Session Hygiene</h4>
+                    <ul>
+                        <li><strong>Spawn sub-agents</strong> for long tasks</li>
+                        <li><strong>Set timeouts</strong> on exec commands</li>
+                        <li>Check sub-agent status before spawning new ones</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>3️⃣ Memory Discipline</h4>
+                    <ul>
+                        <li>Update <strong>daily memory files</strong></li>
+                        <li>Curate <strong>MEMORY.md</strong> weekly</li>
+                        <li>Never share MEMORY.md in group chats</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>4️⃣ Security</h4>
+                    <ul>
+                        <li>Store <strong>secrets in env vars</strong></li>
+                        <li>Never hardcode API keys in skills</li>
+                        <li>Review sub-agent output before acting</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>5️⃣ Cost Management</h4>
+                    <ul>
+                        <li>Use <strong>cheaper models</strong> for background tasks</li>
+                        <li>Reserve premium models for direct chat</li>
+                        <li>Monitor with <code>venice-router --budget-status</code></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>🛠️ Common First Projects</h2>
+            <div class="grid grid-2">
+                <div class="card">
+                    <h4>☀️ Morning Brief Bot</h4>
+                    <p>Daily 7 AM message with weather, calendar, and priorities</p>
+                    <span class="tag tag-blue">weather</span>
+                    <span class="tag tag-blue">summarize</span>
+                    <span class="tag tag-purple">0 7 * * *</span>
+                </div>
+                <div class="card">
+                    <h4>🐙 GitHub Monitor</h4>
+                    <p>Watch repos for new issues/PRs and notify</p>
+                    <span class="tag tag-purple">github</span>
+                    <span class="tag tag-purple">*/30 * * * *</span>
+                </div>
+                <div class="card">
+                    <h4>🔍 Research Assistant</h4>
+                    <p>Spawn sub-agent to research topic, summarize, report back</p>
+                    <span class="tag tag-green">web_search</span>
+                    <span class="tag tag-green">summarize</span>
+                    <span class="tag tag-blue">On-demand</span>
+                </div>
+                <div class="card">
+                    <h4>📈 Trading Dashboard</h4>
+                    <p>Market analysis, price alerts, playbook generation</p>
+                    <span class="tag tag-blue">Custom scripts</span>
+                    <span class="tag tag-purple">*/6 * * * *</span>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>🚨 Common Pitfalls</h2>
+            <table>
+                <tr><th>Mistake</th><th>Why It Hurts</th><th>Solution</th></tr>
+                <tr><td>Running everything in main session</td><td>Blocks you, no parallelism</td><td>Use <code>sessions_spawn</code> for long tasks</td></tr>
+                <tr><td>No memory files</td><td>Agent forgets everything</td><td>Create daily files, update MEMORY.md</td></tr>
+                <tr><td>Exposing secrets in skills</td><td>Security risk</td><td>Use env vars, keep configs separate</td></tr>
+                <tr><td>Ignoring skill docs</td><td>Misuse, errors</td><td>Always <code>read SKILL.md</code> first</td></tr>
+                <tr><td>Too many cron jobs</td><td>Credit burn, noise</td><td>Batch tasks, use heartbeats instead</td></tr>
+                <tr><td>Wrong model for job</td><td>Waste money</td><td>Match model tier to task complexity</td></tr>
+            </table>
+        </section>
+
+        <section>
+            <h2>📖 Resources</h2>
+            <div class="grid grid-2">
+                <div class="card">
+                    <h4>📚 Documentation</h4>
+                    <p><a href="https://docs.openclaw.ai">docs.openclaw.ai</a></p>
+                </div>
+                <div class="card">
+                    <h4>💬 Community</h4>
+                    <p><a href="https://discord.com/invite/clawd">discord.com/invite/clawd</a></p>
+                </div>
+                <div class="card">
+                    <h4>🧩 Skills</h4>
+                    <p><a href="https://clawhub.com">clawhub.com</a></p>
+                </div>
+                <div class="card">
+                    <h4>🔧 Source</h4>
+                    <p><a href="https://github.com/openclaw/openclaw">github.com/openclaw</a></p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>✅ Onboarding Checklist</h2>
+            <p>Complete this before "going live":</p>
+            <ul class="checklist">
+                <li>Install OpenClaw (<code>npm install -g openclaw</code>)</li>
+                <li>Start gateway (<code>openclaw gateway start</code>)</li>
+                <li>Connect at least one channel (Telegram recommended)</li>
+                <li>Create basic IDENTITY.md and USER.md</li>
+                <li>Install 2-3 skills (weather, github, summarize)</li>
+                <li>Create first cron job (morning brief or similar)</li>
+                <li>Spawn first sub-agent successfully</li>
+                <li>Review memory system and create first daily file</li>
+                <li>Set up Venice API key for model access</li>
+                <li>Test all channels work</li>
+            </ul>
+            
+            <div class="highlight">
+                <strong>Bottom line:</strong> Start simple. Get a working Telegram bot that can answer questions. Add skills one by one. Build up your automation gradually. The power comes from <em>composing</em> tools, not from any single feature.
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>Made for OpenClaw newcomers • Start simple, build gradually</p>
+    </footer>
+</body>
+</html>
